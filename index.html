@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>Caja Reductora de Engranajes Rectos · Elementos de Máquinas</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="deck">
+    <header class="masthead">
+      <button class="brand" id="inicio" type="button" aria-label="Volver a la portada">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9.5" cy="14.5" r="4.5"></circle>
+            <circle cx="9.5" cy="14.5" r="1.4" fill="currentColor"></circle>
+            <circle cx="17.2" cy="7.5" r="2.7"></circle>
+            <circle cx="17.2" cy="7.5" r="0.8" fill="currentColor"></circle>
+            <path d="M9.5 8.5v1.5M9.5 19v1.5M3.5 14.5H5M14 14.5h1.5M5.3 10.3l1.1 1.1M12.6 17.6l1.1 1.1M13.7 10.3l-1.1 1.1M6.4 17.6l-1.1 1.1"></path>
+          </svg>
+        </span>
+        <span>Elementos de Máquinas <small>Caja reductora · TPI N°2</small></span>
+      </button>
+      <span class="masthead-title">Electromecánica <span>·</span> Engranajes, árboles y carcasa</span>
+      <div class="masthead-actions">
+        <button class="button quiet" id="notes-toggle" type="button" aria-controls="notes-panel" aria-expanded="false" aria-keyshortcuts="N" title="Notas de exposición (N)">Notas</button>
+        <button class="button quiet" id="indice" type="button" aria-haspopup="dialog">Índice</button>
+        <button class="button quiet fullscreen" id="fullscreen" type="button"><span aria-hidden="true">⛶</span> <span class="fullscreen-text">Pantalla completa</span></button>
+      </div>
+    </header>
+
+    <main id="presentation">
+      <section class="slide" aria-labelledby="slide-title">
+        <article class="copy" id="copy"></article>
+        <section class="visual" aria-label="Visualización de la diapositiva">
+          <div class="visual-header">
+            <div class="visual-title"><span class="status-dot"></span><span id="visual-title"></span></div>
+            <div id="view-options" class="segmented" aria-label="Modo de visualización"></div>
+          </div>
+
+          <div class="scene-frame" id="scene-frame">
+            <div class="viewport" id="viewport" aria-label="Modelo tridimensional">
+              <div class="fallback-note" id="fallback-note" hidden>Visor 3D no disponible en este navegador</div>
+              <div class="render" id="render"></div>
+              <div class="model-labels" id="model-labels"></div>
+              <div class="model-hint" id="model-hint">Arrastrá para girar <span>·</span> desplazá para acercar</div>
+              <div class="camera-tools" id="camera-tools">
+                <button type="button" id="orbit-left" aria-label="Girar el modelo a la izquierda" title="Girar a la izquierda">↶</button>
+                <button type="button" id="orbit-right" aria-label="Girar el modelo a la derecha" title="Girar a la derecha">↷</button>
+                <button type="button" id="zoom-in" aria-label="Acercar el modelo" title="Acercar">+</button>
+                <button type="button" id="zoom-out" aria-label="Alejar el modelo" title="Alejar">−</button>
+                <button type="button" id="reset" aria-label="Restablecer la vista del modelo" title="Restablecer vista">⌂</button>
+              </div>
+            </div>
+
+            <aside id="cut-panel" class="cut-panel" aria-labelledby="cut-heading" hidden>
+              <div class="cut-header">
+                <h2 id="cut-heading">Sección transversal</h2>
+                <output id="cut-position"></output>
+              </div>
+              <div class="section-plot">
+                <canvas id="section-canvas" class="section-canvas" role="img" aria-label="Sección transversal del árbol en el corte elegido"></canvas>
+              </div>
+              <dl class="cut-forces">
+                <div><dt id="cut-label-1">Diámetro d(x)</dt><dd id="cut-val-1"></dd></div>
+                <div><dt id="cut-label-2">Flector M(x)</dt><dd id="cut-val-2"></dd></div>
+                <div><dt id="cut-label-3">Torsor T(x)</dt><dd id="cut-val-3"></dd></div>
+              </dl>
+              <div id="cut-calculation" class="cut-calculation" hidden>
+                <span id="cut-inputs"></span>
+                <strong id="cut-equivalent"></strong>
+              </div>
+              <button class="button quiet cut-reset" type="button" id="cut-reset">Corte crítico</button>
+            </aside>
+          </div>
+
+          <div id="reading-board" class="reading-board" hidden></div>
+          <div class="visual-toolbar" id="visual-toolbar"></div>
+
+          <div id="chart-region" class="chart-region" hidden>
+            <div class="chart-header">
+              <span id="chart-title"></span>
+              <div class="segmented compact" id="chart-options" aria-label="Variable del diagrama"></div>
+              <output id="chart-point"></output>
+            </div>
+            <canvas class="chart" id="chart" tabindex="0" aria-label="Diagrama de solicitaciones (usá flechas izquierda y derecha para recorrer estaciones)"></canvas>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="navigation">
+      <button class="button nav-button" id="anterior" type="button"><span aria-hidden="true">‹</span> <span>Anterior</span></button>
+      <nav class="slide-trail" id="slide-trail" aria-label="Diapositivas"></nav>
+      <div class="nav-end">
+        <span id="count" class="count" aria-live="polite"></span>
+        <button class="button nav-button next" id="siguiente" type="button"><span>Siguiente</span> <span aria-hidden="true">›</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <aside id="notes-panel" class="notes-panel" aria-labelledby="notes-heading" hidden>
+    <div class="notes-heading">
+      <h2 id="notes-heading">Notas de exposición</h2>
+      <button class="button quiet" id="notes-close" type="button" aria-label="Cerrar notas de exposición">Cerrar</button>
+    </div>
+    <p id="notes-topic" class="notes-topic"></p>
+    <dl id="notes-body" class="notes-body"></dl>
+  </aside>
+
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <div class="dialog-head">
+      <h2 id="index-title">Diapositivas · 6 Disertantes</h2>
+      <form method="dialog"><button class="button quiet" aria-label="Cerrar índice">Cerrar</button></form>
+    </div>
+    <div class="index-list" id="index-list"></div>
+    <p class="key-hint"><kbd>←</kbd> <kbd>→</kbd> Para navegar <span>·</span> <kbd>F</kbd> Pantalla completa <span>·</span> <kbd>N</kbd> Notas</p>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title">Detalle del cálculo</h2>
+      <form method="dialog"><button class="button quiet" aria-label="Cerrar detalle">Cerrar</button></form>
+    </div>
+    <div id="detail-content"></div>
+    <p class="source" id="detail-source"></p>
+  </dialog>
+
+  <noscript>Activá JavaScript en el navegador para usar las diapositivas y el visor interactivo.</noscript>
+
+  <script src="assets/three.min.js"></script>
+  <script src="assets/geometries.js"></script>
+  <script src="assets/slides.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

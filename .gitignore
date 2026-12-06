@@ -1,0 +1,11 @@
+_ref/
+deploy-netlify/
+.netlify/
+INFORMES/
+INFORMES MD/
+PIEZAS/
+build_geometries.py
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
